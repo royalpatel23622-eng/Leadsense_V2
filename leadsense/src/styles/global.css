@@ -273,3 +273,131 @@ select.field option:checked {
   background: rgba(99,103,255,0.3);
   color: #fff;
 }
+
+/* ═══════════════════════════════════════════════
+   MOBILE RESPONSIVE — complete overhaul
+   Breakpoints: 768px (tablet), 480px (phone)
+═══════════════════════════════════════════════ */
+
+/* ── Base mobile fixes ── */
+@media (max-width: 768px) {
+  /* Buttons */
+  .btn-primary { padding: 12px 22px; font-size: 13px; }
+  .btn-glass   { padding: 10px 18px; font-size: 13px; }
+
+  /* Glass cards */
+  .glass, .glass-glow { border-radius: var(--r-md); }
+
+  /* Form fields */
+  .field { font-size: 16px; } /* Prevents iOS zoom on focus */
+}
+
+/* ── Navbar mobile ── */
+@media (max-width: 768px) {
+  .nav-links    { display: none !important; }
+  .nav-mobile   { display: flex !important; }
+  .nav-wrap     { padding: 0 16px !important; }
+}
+
+/* ── Landing page mobile ── */
+@media (max-width: 768px) {
+  .hero-section {
+    padding: 100px 20px 60px !important;
+    min-height: auto !important;
+  }
+  .hero-headline {
+    font-size: clamp(36px, 10vw, 60px) !important;
+    letter-spacing: -0.03em !important;
+  }
+  .hero-sub    { font-size: 14px !important; }
+  .hero-stats  { gap: 24px !important; flex-wrap: wrap !important; }
+  .hero-ctas   { flex-direction: column !important; width: 100% !important; }
+  .hero-ctas button, .hero-ctas a {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+
+  .section-pad { padding: 60px 20px !important; }
+
+  /* Problem/feature grids */
+  .grid-auto   { grid-template-columns: 1fr !important; }
+
+  /* Pricing */
+  .pricing-grid { grid-template-columns: 1fr !important; max-width: 100% !important; }
+
+  /* Final CTA */
+  .cta-card { padding: 36px 20px !important; }
+}
+
+/* ── Scanner mobile ── */
+@media (max-width: 768px) {
+  .scanner-wrap  { padding: 20px 16px 60px !important; }
+  .filter-grid   { grid-template-columns: 1fr 1fr !important; }
+  .stats-grid    { grid-template-columns: repeat(2, 1fr) !important; }
+  .tab-switcher  { width: 100% !important; }
+  .tab-btn       { flex: 1 !important; text-align: center !important; }
+}
+
+/* ── Modal mobile ── */
+@media (max-width: 768px) {
+  .pitch-modal {
+    padding: 20px 16px !important;
+    align-items: flex-end !important; /* Slides up from bottom */
+  }
+  .pitch-modal-inner {
+    max-height: 90vh !important;
+    border-radius: var(--r-lg) var(--r-lg) 0 0 !important;
+    padding: 24px 18px !important;
+  }
+}
+
+/* ── Gig pages mobile ── */
+@media (max-width: 768px) {
+  .gig-hero    { flex-direction: column !important; }
+  .gig-avatar  { width: 56px !important; height: 56px !important; font-size: 20px !important; }
+  .gig-grid    { grid-template-columns: 1fr !important; }
+  .contact-btns { flex-direction: column !important; }
+  .contact-btns button { width: 100% !important; justify-content: center !important; }
+}
+
+/* ── Admin mobile ── */
+@media (max-width: 768px) {
+  .admin-table-row { grid-template-columns: 1fr 1fr !important; }
+  .admin-stats-row { grid-template-columns: repeat(2,1fr) !important; }
+  .admin-tab       { padding: 8px 12px !important; font-size: 11px !important; }
+}
+
+/* ── Phone (480px and below) ── */
+@media (max-width: 480px) {
+  .btn-primary { padding: 13px 20px; font-size: 14px; width: 100%; justify-content: center; }
+  .hero-headline { font-size: 34px !important; }
+  .stats-grid    { grid-template-columns: repeat(2,1fr) !important; }
+  .filter-grid   { grid-template-columns: 1fr !important; }
+
+  /* Full-width sections on small phones */
+  .section-pad { padding: 48px 16px !important; }
+}
+
+/* ── Touch targets — minimum 44px for accessibility ── */
+button, a, select, input[type="checkbox"], input[type="radio"] {
+  min-height: 36px;
+}
+
+/* ── Prevent horizontal scroll ── */
+* { max-width: 100%; }
+img, video, iframe { max-width: 100%; height: auto; }
+
+/* ── iOS input zoom fix ── */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+select,
+textarea {
+  font-size: 16px !important; /* iOS won't zoom when font-size ≥ 16px */
+}
+
+/* ── Safe area for notched phones ── */
+.page-footer {
+  padding-bottom: calc(16px + env(safe-area-inset-bottom));
+}

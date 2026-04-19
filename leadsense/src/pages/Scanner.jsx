@@ -166,10 +166,10 @@ export default function Scanner({ onBack, onAdmin }) {
           </div>
         } />
 
-        <div style={{ maxWidth:900, margin:'0 auto', padding:'32px 20px 80px' }}>
+        <div className='scanner-wrap' style={{ maxWidth:900, margin:'0 auto', padding:'32px 20px 80px' }}>
 
           {/* Tab switcher */}
-          <div style={{ display:'flex', background:'var(--glass)', border:'1px solid var(--glass-border)', borderRadius:'var(--r-md)', padding:4, gap:4, marginBottom:28, width:'fit-content', backdropFilter:'blur(12px)' }}>
+          <div className='tab-switcher' style={{ display:'flex', background:'var(--glass)', border:'1px solid var(--glass-border)', borderRadius:'var(--r-md)', padding:4, gap:4, marginBottom:28, width:'fit-content', backdropFilter:'blur(12px)' }}>
             {[['scan','Scan Leads'],['saved',`Saved (${savedLeads.length})`]].map(([val,label]) => (
               <button key={val} onClick={()=>setTab(val)} style={{
                 padding:'9px 24px', border:'none',
@@ -210,7 +210,7 @@ export default function Scanner({ onBack, onAdmin }) {
               </div>
 
               {/* Filters row */}
-              <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit, minmax(140px,1fr))', gap:10 }}>
+              <div className='filter-grid' style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit, minmax(140px,1fr))', gap:10 }}>
                 {/* Niche */}
                 <div>
                   <label style={{ display:'block', fontFamily:'var(--mono)', fontSize:9, color:'var(--text3)', letterSpacing:'0.12em', marginBottom:7 }}>NICHE</label>
@@ -283,7 +283,7 @@ export default function Scanner({ onBack, onAdmin }) {
 
             {/* Stats */}
             {leads.length > 0 && (
-              <div style={{ display:'grid', gridTemplateColumns:'repeat(4,1fr)', gap:10, marginBottom:18 }}>
+              <div className='stats-grid' style={{ display:'grid', gridTemplateColumns:'repeat(4,1fr)', gap:10, marginBottom:18 }}>
                 {[
                   { val:stats.total, label:'Found',    color:'var(--p3)' },
                   { val:stats.hot,   label:'🔥 Hot',   color:'var(--p4)' },
@@ -427,12 +427,12 @@ export default function Scanner({ onBack, onAdmin }) {
           PITCH WRITER MODAL — Fixed mail function
       ══════════════════════════════════════ */}
       {pitchModal && (
-        <div style={{
+        <div className='pitch-modal' style={{
           position:'fixed', inset:0, zIndex:200,
           background:'rgba(7,7,26,0.82)', backdropFilter:'blur(8px)',
           display:'flex', alignItems:'center', justifyContent:'center', padding:20,
         }} onClick={()=>setPitchModal(null)}>
-          <div className="glass-glow" style={{
+          <div className="glass-glow pitch-modal-inner" style={{
             maxWidth:620, width:'100%', padding:28,
             maxHeight:'88vh', overflowY:'auto',
             border:'1px solid rgba(201,190,255,0.25)',

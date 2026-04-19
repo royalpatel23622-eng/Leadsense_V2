@@ -52,68 +52,123 @@ export function Logo({ size='md', onClick }) {
   )
 }
 
-// ── Navbar ──
+// ── Navbar — mobile responsive with hamburger ──
 export function Navbar({ onSignup, onAdmin, onScan, onPostGig, onBrowseGigs }) {
-  const [scrolled, setScrolled] = useState(false)
+  const [scrolled,  setScrolled]  = useState(false)
+  const [menuOpen,  setMenuOpen]  = useState(false)
+
   useEffect(() => {
     const fn = () => setScrolled(window.scrollY > 30)
     window.addEventListener('scroll', fn, { passive:true })
     return () => window.removeEventListener('scroll', fn)
   }, [])
-  const scrollTo = id => document.getElementById(id)?.scrollIntoView({ behavior:'smooth' })
+
+  const scrollTo = id => {
+    setMenuOpen(false)
+    document.getElementById(id)?.scrollIntoView({ behavior:'smooth' })
+  }
+
+  const go = fn => { setMenuOpen(false); fn && fn() }
 
   return (
-    <nav style={{
-      position:'fixed', top:0, left:0, right:0, zIndex:1000,
-      display:'flex', justifyContent:'space-between', alignItems:'center',
-      padding:'0 32px', height:62,
-      background: scrolled ? 'rgba(7,7,26,0.92)' : 'rgba(7,7,26,0.4)',
-      backdropFilter:'blur(20px)',
-      borderBottom: scrolled ? '1px solid var(--glass-border)' : '1px solid transparent',
-      transition:'all 0.35s',
-    }}>
-      <Logo onClick={() => window.scrollTo({top:0,behavior:'smooth'})} />
-      <div style={{ display:'flex', alignItems:'center', gap:20 }}>
-        {[['How it works','how'],['Features','features'],['Pricing','pricing']].map(([l,id]) => (
-          <span key={id} onClick={()=>scrollTo(id)} style={{ fontFamily:'var(--mono)', fontSize:12, color:'var(--text2)', cursor:'pointer', transition:'color .2s' }}
+    <>
+      <nav className="nav-wrap" style={{
+        position:'fixed', top:0, left:0, right:0, zIndex:1000,
+        display:'flex', justifyContent:'space-between', alignItems:'center',
+        padding:'0 32px', height:62,
+        background: scrolled||menuOpen ? 'rgba(7,7,26,0.96)' : 'rgba(7,7,26,0.4)',
+        backdropFilter:'blur(20px)',
+        borderBottom: scrolled||menuOpen ? '1px solid var(--glass-border)' : '1px solid transparent',
+        transition:'all 0.3s',
+      }}>
+        <Logo onClick={() => { window.scrollTo({top:0,behavior:'smooth'}); setMenuOpen(false) }} />
+
+        {/* Desktop nav links */}
+        <div className="nav-links" style={{ display:'flex', alignItems:'center', gap:20 }}>
+          {[['How it works','how'],['Features','features'],['Pricing','pricing']].map(([l,id]) => (
+            <span key={id} onClick={()=>scrollTo(id)} style={{ fontFamily:'var(--mono)', fontSize:12, color:'var(--text2)', cursor:'pointer', transition:'color .2s' }}
+              onMouseEnter={e=>e.target.style.color='var(--p3)'}
+              onMouseLeave={e=>e.target.style.color='var(--text2)'}
+            >{l}</span>
+          ))}
+          {onBrowseGigs && (
+            <span onClick={()=>go(onBrowseGigs)} style={{ fontFamily:'var(--mono)', fontSize:12, color:'var(--text2)', cursor:'pointer', transition:'color .2s' }}
+              onMouseEnter={e=>e.target.style.color='var(--p4)'}
+              onMouseLeave={e=>e.target.style.color='var(--text2)'}
+            >Find Editors</span>
+          )}
+          {onPostGig && <button className="btn-glass" style={{ padding:'7px 16px', fontSize:12 }} onClick={()=>go(onPostGig)}>Post a Gig</button>}
+          <button className="btn-glass" style={{ padding:'7px 16px', fontSize:12 }} onClick={()=>go(onScan)}>{Icons.zap} Scanner</button>
+          <a href="https://buymeacoffee.com/anshverma" target="_blank" rel="noopener noreferrer"
+            style={{ display:'inline-flex', alignItems:'center', gap:6, padding:'7px 14px', borderRadius:'var(--r-md)', background:'rgba(255,219,0,0.12)', border:'1px solid rgba(255,219,0,0.25)', color:'#ffd700', fontFamily:'var(--mono)', fontSize:11, textDecoration:'none', whiteSpace:'nowrap' }}>
+            ☕ Support
+          </a>
+          <span onClick={onAdmin} style={{ fontFamily:'var(--mono)', fontSize:11, color:'var(--text3)', cursor:'pointer' }}
             onMouseEnter={e=>e.target.style.color='var(--p3)'}
-            onMouseLeave={e=>e.target.style.color='var(--text2)'}
-          >{l}</span>
-        ))}
-        {onBrowseGigs && (
-          <span onClick={onBrowseGigs} style={{ fontFamily:'var(--mono)', fontSize:12, color:'var(--text2)', cursor:'pointer', transition:'color .2s' }}
-            onMouseEnter={e=>e.target.style.color='var(--p4)'}
-            onMouseLeave={e=>e.target.style.color='var(--text2)'}
-          >Find Editors</span>
-        )}
-        {onPostGig && (
-          <button className="btn-glass" style={{ padding:'7px 16px', fontSize:12 }} onClick={onPostGig}>
-            Post a Gig
+            onMouseLeave={e=>e.target.style.color='var(--text3)'}
+          >admin</span>
+        </div>
+
+        {/* Mobile hamburger */}
+        <div className="nav-mobile" style={{ display:'none', alignItems:'center', gap:10 }}>
+          <button className="btn-primary" style={{ padding:'9px 16px', fontSize:12 }} onClick={()=>go(onScan)}>
+            Try Scanner
           </button>
-        )}
-        <button className="btn-glass" style={{ padding:'7px 16px', fontSize:12 }} onClick={onScan}>
-          {Icons.zap} Scanner
-        </button>
-        {/* Buy Me a Coffee */}
-        <a href="https://buymeacoffee.com/anshverma" target="_blank" rel="noopener noreferrer"
-          style={{
-            display:'inline-flex', alignItems:'center', gap:6,
-            padding:'7px 14px', borderRadius:'var(--r-md)',
-            background:'rgba(255,219,0,0.12)', border:'1px solid rgba(255,219,0,0.25)',
-            color:'#ffd700', fontFamily:'var(--mono)', fontSize:11,
-            textDecoration:'none', transition:'all .2s', whiteSpace:'nowrap',
-          }}
-          onMouseEnter={e=>{ e.currentTarget.style.background='rgba(255,219,0,0.2)'; e.currentTarget.style.borderColor='rgba(255,219,0,0.4)' }}
-          onMouseLeave={e=>{ e.currentTarget.style.background='rgba(255,219,0,0.12)'; e.currentTarget.style.borderColor='rgba(255,219,0,0.25)' }}
-        >
-          ☕ Buy me a coffee
-        </a>
-        <span onClick={onAdmin} style={{ fontFamily:'var(--mono)', fontSize:11, color:'var(--text3)', cursor:'pointer', transition:'color .2s' }}
-          onMouseEnter={e=>e.target.style.color='var(--p3)'}
-          onMouseLeave={e=>e.target.style.color='var(--text3)'}
-        >admin</span>
-      </div>
-    </nav>
+          <button onClick={()=>setMenuOpen(!menuOpen)} style={{
+            background:'var(--glass)', border:'1px solid var(--glass-border)',
+            color:'var(--text)', width:38, height:38, borderRadius:'var(--r-sm)',
+            cursor:'pointer', display:'flex', flexDirection:'column',
+            alignItems:'center', justifyContent:'center', gap:5, padding:8,
+          }}>
+            <span style={{ width:18, height:2, background: menuOpen ? 'var(--p3)' : 'var(--text)', borderRadius:2, transition:'all .2s', transform: menuOpen ? 'rotate(45deg) translate(5px,5px)' : 'none' }} />
+            <span style={{ width:18, height:2, background: menuOpen ? 'transparent' : 'var(--text)', borderRadius:2, transition:'all .2s' }} />
+            <span style={{ width:18, height:2, background: menuOpen ? 'var(--p3)' : 'var(--text)', borderRadius:2, transition:'all .2s', transform: menuOpen ? 'rotate(-45deg) translate(5px,-5px)' : 'none' }} />
+          </button>
+        </div>
+      </nav>
+
+      {/* Mobile dropdown menu */}
+      {menuOpen && (
+        <div style={{
+          position:'fixed', top:62, left:0, right:0, zIndex:999,
+          background:'rgba(7,7,26,0.98)', backdropFilter:'blur(20px)',
+          borderBottom:'1px solid var(--glass-border)',
+          padding:'20px 20px 28px',
+          display:'flex', flexDirection:'column', gap:4,
+        }}>
+          {[['How it works','how'],['Features','features'],['Pricing','pricing']].map(([l,id]) => (
+            <button key={id} onClick={()=>scrollTo(id)} style={{
+              background:'transparent', border:'none', color:'var(--text2)',
+              fontFamily:'var(--mono)', fontSize:14, cursor:'pointer',
+              padding:'12px 0', textAlign:'left', borderBottom:'1px solid var(--glass-border)',
+              transition:'color .2s',
+            }}>{l}</button>
+          ))}
+          {onBrowseGigs && (
+            <button onClick={()=>go(onBrowseGigs)} style={{ background:'transparent', border:'none', color:'var(--text2)', fontFamily:'var(--mono)', fontSize:14, cursor:'pointer', padding:'12px 0', textAlign:'left', borderBottom:'1px solid var(--glass-border)' }}>
+              Find Editors
+            </button>
+          )}
+          {onPostGig && (
+            <button onClick={()=>go(onPostGig)} style={{ background:'transparent', border:'none', color:'var(--text2)', fontFamily:'var(--mono)', fontSize:14, cursor:'pointer', padding:'12px 0', textAlign:'left', borderBottom:'1px solid var(--glass-border)' }}>
+              Post a Gig
+            </button>
+          )}
+          <div style={{ marginTop:12, display:'flex', flexDirection:'column', gap:10 }}>
+            <button className="btn-primary" onClick={()=>go(onScan)} style={{ width:'100%', justifyContent:'center', fontSize:14, padding:'14px' }}>
+              {Icons.zap} Try Scanner Free
+            </button>
+            <a href="https://buymeacoffee.com/anshverma" target="_blank" rel="noopener noreferrer"
+              style={{ display:'flex', alignItems:'center', justifyContent:'center', gap:6, padding:'12px', borderRadius:'var(--r-md)', background:'rgba(255,219,0,0.1)', border:'1px solid rgba(255,219,0,0.25)', color:'#ffd700', fontFamily:'var(--mono)', fontSize:13, textDecoration:'none' }}>
+              ☕ Buy me a coffee
+            </a>
+            <button onClick={()=>go(onAdmin)} style={{ background:'transparent', border:'1px solid var(--glass-border)', color:'var(--text3)', fontFamily:'var(--mono)', fontSize:12, cursor:'pointer', padding:'10px', borderRadius:'var(--r-sm)' }}>
+              Admin →
+            </button>
+          </div>
+        </div>
+      )}
+    </>
   )
 }
 

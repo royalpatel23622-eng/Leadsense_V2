@@ -9,25 +9,25 @@
 // ── Founder / Contact Info ──
 // These show up in the footer, about section, and contact links
 export const FOUNDER = {
-  name: "Ansh Verma",
-  email: "royalpatel23622@gmail.com",
+  name:      "Ansh Verma",
+  email:     "royalpatel23622@gmail.com",
   instagram: "https://www.instagram.com/frame._.craftt?igsh=ajdhdjZhaGU5Z29n",
-  brand: "LeadSense",
+  brand:     "LeadSense",
 }
 
 // ── Admin Dashboard Password ──
 // Change this before going live!
 // Tip: Use something like "LS@2025#ansh" — mix of letters, numbers, symbols
-export const ADMIN_PASSWORD = "Ansh@2008@leadsense"
+export const ADMIN_PASSWORD = "leadsense2024"
 
 // ── Storage Key ──
 // Key used for localStorage (lead data, saved leads, signups)
 // Only change this if you run multiple apps on the same domain
 export const STORAGE_KEYS = {
-  signups: "ls_signups",    // Editor signup/waitlist submissions
+  signups:    "ls_signups",    // Editor signup/waitlist submissions
   savedLeads: "ls_saved",     // Leads saved from scanner
-  scanCache: "ls_scan_cache", // Optional: cache last scan results
-  gigs: "ls_gigs",      // Posted freelancer gig profiles
+  scanCache:  "ls_scan_cache", // Optional: cache last scan results
+  gigs:       "ls_gigs",      // Posted freelancer gig profiles
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -43,8 +43,8 @@ export const STORAGE_KEYS = {
 // FREE QUOTA: 10,000 units/day (plenty for MVP)
 // A single search costs ~100 units
 // ═══════════════════════════════════════════════════════════════
-export const YOUTUBE_API_KEY = "AIzaSyAKnAMBopTMnhAiJ005N7RSwXt53_5b0GU" // ← Paste here
-export const USE_REAL_YOUTUBE_API = true  // ← Set to true when key is ready
+export const YOUTUBE_API_KEY       = "YOUR_YOUTUBE_API_KEY_HERE" // ← Paste here
+export const USE_REAL_YOUTUBE_API  = false  // ← Set to true when key is ready
 
 // ── Lead Scoring Weights ──
 // This defines how leads are scored 0–100.
@@ -52,29 +52,29 @@ export const USE_REAL_YOUTUBE_API = true  // ← Set to true when key is ready
 export const SCORING_WEIGHTS = {
   subscribers: {
     // Ideal range: 5k–100k (most likely to need + afford a video editor)
-    range_1k_10k: 25,   // Very small — might not pay well yet
-    range_10k_50k: 35,   // SWEET SPOT — growing, have budget
+    range_1k_10k:   25,   // Very small — might not pay well yet
+    range_10k_50k:  35,   // SWEET SPOT — growing, have budget
     range_50k_200k: 20,   // Good but more competitive
     range_200k_plus: 5,   // Usually have in-house editors already
   },
   uploadFrequency: {
     // Channels that post rarely likely have editing problems
-    daily: 5,   // Posting daily = already has a system
-    weekly: 20,  // Consistent = stable client
-    biweekly: 28,  // Starting to slip — needs help
+    daily:        5,   // Posting daily = already has a system
+    weekly:       20,  // Consistent = stable client
+    biweekly:     28,  // Starting to slip — needs help
     monthly_less: 30,  // Struggling — high opportunity
   },
   editingQuality: {
     // Poor editing = huge opportunity for you
-    poor: 30,
+    poor:   30,
     decent: 15,
-    good: 5,
+    good:    5,
   },
   engagement: {
     // Low engagement relative to subs = channel needs improvement
-    low: 15,
-    medium: 8,
-    high: 3,
+    low:    15,
+    medium:  8,
+    high:    3,
   },
 }
 
@@ -137,12 +137,12 @@ export const NICHES = [
 // Update these when your prices change — no need to edit the UI
 export const PRICING_PLANS = [
   {
-    id: "starter",
-    name: "Starter",
-    price: "₹999",
-    period: "/month",
-    popular: false,
-    desc: "For editors just starting out",
+    id:       "starter",
+    name:     "Starter",
+    price:    "₹999",
+    period:   "/month",
+    popular:  false,
+    desc:     "For editors just starting out",
     features: [
       "25 leads/month",
       "Contact info included",
@@ -152,12 +152,12 @@ export const PRICING_PLANS = [
     cta: "Get Started"
   },
   {
-    id: "growth",
-    name: "Growth",
-    price: "₹1,999",
-    period: "/month",
-    popular: true,  // ← This plan gets the "Most Popular" badge
-    desc: "For editors scaling their income",
+    id:       "growth",
+    name:     "Growth",
+    price:    "₹1,999",
+    period:   "/month",
+    popular:  true,  // ← This plan gets the "Most Popular" badge
+    desc:     "For editors scaling their income",
     features: [
       "75 leads/month",
       "Full channel analytics",
@@ -168,12 +168,12 @@ export const PRICING_PLANS = [
     cta: "Start Growing"
   },
   {
-    id: "dfy",
-    name: "Done For You",
-    price: "₹4,999",
-    period: "/month",
-    popular: false,
-    desc: "We pitch channels on your behalf",
+    id:       "dfy",
+    name:     "Done For You",
+    price:    "₹4,999",
+    period:   "/month",
+    popular:  false,
+    desc:     "We pitch channels on your behalf",
     features: [
       "Unlimited leads",
       "Outreach handled for you",

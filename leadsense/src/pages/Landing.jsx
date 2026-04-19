@@ -14,7 +14,7 @@ export default function Landing({ onSignup, onAdmin, onScan, onPostGig, onBrowse
       {/* ════════════════════════════════════
           HERO
       ════════════════════════════════════ */}
-      <section style={{ minHeight:'100vh', display:'flex', alignItems:'center', justifyContent:'center', padding:'120px 40px 80px', position:'relative', overflow:'hidden' }}>
+      <section className='hero-section' style={{ minHeight:'100vh', display:'flex', alignItems:'center', justifyContent:'center', padding:'120px 40px 80px', position:'relative', overflow:'hidden' }}>
 
         {/* Background orbs */}
         <div className="orb orb-1" style={{ width:520, height:520, top:'-10%', right:'-8%', opacity:0.18 }} />
@@ -77,7 +77,7 @@ export default function Landing({ onSignup, onAdmin, onScan, onPostGig, onBrowse
           </div>
 
           {/* Stats row */}
-          <div className="fu5" style={{ display:'flex', gap:0, justifyContent:'center', flexWrap:'wrap' }}>
+          <div className="fu5 hero-stats" style={{ display:'flex', gap:0, justifyContent:'center', flexWrap:'wrap' }}>
             {[
               { val:'0 – 100', label:'Lead scoring system' },
               { val:'Free',    label:'To get started today' },
@@ -98,7 +98,7 @@ export default function Landing({ onSignup, onAdmin, onScan, onPostGig, onBrowse
       {/* ════════════════════════════════════
           PROBLEM
       ════════════════════════════════════ */}
-      <section style={{ padding:'90px 40px', borderTop:'1px solid var(--glass-border)', position:'relative' }}>
+      <section className='section-pad' style={{ padding:'90px 40px', borderTop:'1px solid var(--glass-border)', position:'relative' }}>
         <div className="orb orb-1" style={{ width:350,height:350,top:'20%',left:'-5%',opacity:0.1 }} />
         <div style={{ maxWidth:1140, margin:'0 auto' }}>
           <div className="section-label">THE PROBLEM</div>
@@ -107,7 +107,7 @@ export default function Landing({ onSignup, onAdmin, onScan, onPostGig, onBrowse
             <span style={{ color:'var(--text2)' }}>Clients don't know you exist.</span>
           </h2>
 
-          <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(230px,1fr))', gap:14 }}>
+          <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(230px,1fr))', gap:14 }} className='grid-auto'>
             {[
               { icon:'📱', h:'DMs get buried',         b:'A YouTuber messages you. You reply 3 days later. They hired someone else that afternoon.' },
               { icon:'🔍', h:'No way to find leads',    b:'You scroll and hope. Thousands of channels need you — but there\'s no way to find them.' },
@@ -362,7 +362,7 @@ export default function Landing({ onSignup, onAdmin, onScan, onPostGig, onBrowse
         <div style={{ maxWidth:680, margin:'0 auto', position:'relative', zIndex:1 }}>
 
           {/* Glass card wrapper */}
-          <div className="glass-glow" style={{ padding:'60px 48px', border:'1px solid rgba(201,190,255,0.2)' }}>
+          <div className="glass-glow cta-card" style={{ padding:'60px 48px', border:'1px solid rgba(201,190,255,0.2)' }}>
             <div className="section-label" style={{ justifyContent:'center', marginBottom:20 }}>GET STARTED</div>
             <h2 style={{
               fontSize:'clamp(30px,5vw,60px)', fontWeight:800,

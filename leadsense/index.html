@@ -2,33 +2,66 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <!-- Favicon — replace with your own icon file in /public/favicon.ico -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    <meta name="theme-color" content="#07071a" />
 
-    <!-- ── SEO Meta Tags ── -->
-    <!-- Change these to match your actual product description -->
-    <title>LeadSense — Find YouTube Clients On Autopilot</title>
-    <meta name="description" content="LeadSense scans YouTube and finds channels that need a video editor. Get scored, ready-to-pitch leads delivered every month." />
-    <meta name="keywords" content="video editor clients, YouTube leads, freelance video editor, find clients" />
+    <!-- ── Primary SEO ── -->
+    <title>LeadSense — Find YouTube Clients For Video Editors</title>
+    <meta name="description" content="LeadSense helps freelance video editors find YouTube channels that need editing. Get AI-scored leads, write pitches instantly, and land more clients." />
+    <meta name="keywords" content="find YouTube clients, video editor clients, YouTube lead generation, freelance video editor, get editing clients, YouTube channel leads, video editing business" />
+    <meta name="author" content="Ansh Verma" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://leadsense-v2.vercel.app" />
 
-    <!-- ── Open Graph (for link previews on WhatsApp, Instagram, etc.) ── -->
+    <!-- ── Open Graph (WhatsApp, Facebook, LinkedIn previews) ── -->
     <meta property="og:title" content="LeadSense — Find YouTube Clients On Autopilot" />
-    <meta property="og:description" content="Stop waiting for clients. LeadSense finds YouTube channels that need a video editor and hands you a ready-to-pitch list." />
+    <meta property="og:description" content="Stop waiting for clients. LeadSense finds YouTube channels that need a video editor, scores them 0–100, and gives you a ready-to-pitch list — instantly." />
     <meta property="og:type" content="website" />
-    <!-- Replace this with your actual deployed URL -->
-    <meta property="og:url" content="https://leadsense.vercel.app" />
+    <meta property="og:url" content="https://leadsense-v2.vercel.app" />
+    <meta property="og:image" content="https://leadsense-v2.vercel.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:site_name" content="LeadSense" />
+    <meta property="og:locale" content="en_IN" />
 
-    <!-- ── Google Fonts ── -->
-    <!-- Syne = headings (bold, geometric), DM Mono = data/code text -->
+    <!-- ── Twitter Card ── -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="LeadSense — Find YouTube Clients On Autopilot" />
+    <meta name="twitter:description" content="AI-powered YouTube lead scanner for freelance video editors. Find channels, score leads, write pitches — all in one place." />
+    <meta name="twitter:image" content="https://leadsense-v2.vercel.app/og-image.png" />
+
+    <!-- ── Structured Data (Google Rich Results) ── -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "LeadSense",
+      "description": "AI-powered YouTube lead scanner for freelance video editors",
+      "url": "https://leadsense-v2.vercel.app",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "author": {
+        "@type": "Person",
+        "name": "Ansh Verma",
+        "email": "royalpatel23622@gmail.com"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR",
+        "description": "Free to try"
+      }
+    }
+    </script>
+
+    <!-- ── Performance: Preconnect fonts ── -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
   </head>
   <body>
-    <!-- React mounts here -->
     <div id="root"></div>
-    <!-- Vite injects the bundled JS here automatically during build -->
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
